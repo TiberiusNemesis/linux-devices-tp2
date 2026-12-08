@@ -1,0 +1,99 @@
+COMMAND
+# Historical paths refer to the previous workspace. For the current layout, use pipeline.txt in the project root.
+ls -la /etc/ | tee evidence/pipeline.txt; less evidence/pipeline.txt
+PURPOSE
+List /etc and save its output with tee before reviewing it in less.
+OUTPUT
+total 360
+drwxr-xr-x 1 root root    4096 Nov 20 15:59 .
+drwxr-xr-x 1 root root    4096 Nov 20 15:59 ..
+-rw------- 1 root root       0 Nov 10 14:46 .pwd.lock
+drwxr-xr-x 1 root root    4096 Nov 20 15:57 alternatives
+drwxr-xr-x 3 root root    4096 Nov 20 15:57 apparmor.d
+drwxr-xr-x 8 root root    4096 Nov 10 14:46 apt
+-rw-r--r-- 1 root root    2319 Mar 31  2024 bash.bashrc
+-rw-r--r-- 1 root root     367 Aug  2  2022 bindresvport.blacklist
+drwxr-xr-x 2 root root    4096 Oct 15 15:58 binfmt.d
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 cloud
+drwx------ 2 root root    4096 Oct 15 15:58 credstore
+drwx------ 2 root root    4096 Oct 15 15:58 credstore.encrypted
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 cron.d
+drwxr-xr-x 1 root root    4096 Nov 20 15:57 cron.daily
+drwxr-xr-x 2 root root    4096 Nov 20 15:57 cron.weekly
+-rw-r--r-- 1 root root    2967 Apr 12  2024 debconf.conf
+-rw-r--r-- 1 root root      11 Apr 22  2024 debian_version
+drwxr-xr-x 1 root root    4096 Nov 20 15:57 default
+drwxr-xr-x 1 root root    4096 Nov 10 14:53 dpkg
+-rw-r--r-- 1 root root     685 Apr  8  2024 e2scrub.conf
+-rw-r--r-- 1 root root     106 Nov 10 14:46 environment
+-rw-r--r-- 1 root root      37 Nov 10 14:46 fstab
+-rw-r--r-- 1 root root    2584 Jan 31  2024 gai.conf
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 gnutls
+drwxr-xr-x 2 root root    4096 Nov 20 15:57 groff
+-rw-r--r-- 1 root root     598 Nov 20 15:57 group
+-rw-r--r-- 1 root root     549 Nov 20 15:57 group-
+-rw-r----- 1 root shadow   512 Nov 20 15:57 gshadow
+-rw-r----- 1 root shadow   471 Nov 20 15:57 gshadow-
+-rw-r--r-- 1 root root      92 Apr 22  2024 host.conf
+-rw-r--r-- 1 root root      13 Nov 20 15:59 hostname
+-rw-r--r-- 1 root root     172 Nov 20 15:59 hosts
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 init.d
+-rw-r--r-- 1 root root      26 Sep  6 14:29 issue
+-rw-r--r-- 1 root root      19 Sep  6 14:29 issue.net
+drwxr-xr-x 1 root root    4096 Nov 20 15:57 kernel
+-rw-r--r-- 1 root root    5895 Nov 20 15:57 ld.so.cache
+-rw-r--r-- 1 root root      34 Aug  2  2022 ld.so.conf
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 ld.so.conf.d
+-rw-r--r-- 1 root root     267 Apr 22  2024 legal
+-rw-r--r-- 1 root root     191 Mar 31  2024 libaudit.conf
+-rw-r--r-- 1 root root      13 Nov 10 14:47 locale.conf
+-rw-r--r-- 1 root root   12345 Feb 22  2024 login.defs
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 logrotate.d
+-rw-r--r-- 1 root root     104 Sep  6 14:29 lsb-release
+-rw-r--r-- 1 root root      33 Nov 20 15:57 machine-id
+-rw-r--r-- 1 root root     111 Mar 31  2024 magic
+-rw-r--r-- 1 root root     111 Mar 31  2024 magic.mime
+-rw-r--r-- 1 root root    5230 Apr  8  2024 manpath.config
+-rw-r--r-- 1 root root     744 Apr  8  2024 mke2fs.conf
+drwxr-xr-x 2 root root    4096 Nov 20 15:57 modules-load.d
+lrwxrwxrwx 1 root root      12 Nov 20 15:59 mtab -> /proc/mounts
+-rw-r--r-- 1 root root      91 Apr 22  2024 networks
+-rw-r--r-- 1 root root     494 Aug  2  2022 nsswitch.conf
+drwxr-xr-x 2 root root    4096 Nov 10 14:46 opt
+lrwxrwxrwx 1 root root      21 Sep  6 14:29 os-release -> ../usr/lib/os-release
+-rw-r--r-- 1 root root     552 Oct 13  2022 pam.conf
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 pam.d
+-rw-r--r-- 1 root root     961 Nov 20 15:57 passwd
+-rw-r--r-- 1 root root     888 Nov 10 14:53 passwd-
+-rw-r--r-- 1 root root     582 Apr 22  2024 profile
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 profile.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc0.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc1.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc2.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc3.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc4.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc5.d
+drwxr-xr-x 2 root root    4096 Dec  6  2023 rc6.d
+drwxr-xr-x 2 root root    4096 Nov 10 14:46 rcS.d
+-rw-r--r-- 1 root root     222 Nov 20 15:59 resolv.conf
+lrwxrwxrwx 1 root root      13 Jul 20 14:38 rmt -> /usr/sbin/rmt
+drwxr-xr-x 4 root root    4096 Nov 10 14:53 security
+drwxr-xr-x 2 root root    4096 Nov 10 14:51 selinux
+-rw-r----- 1 root shadow   533 Nov 20 15:57 shadow
+-rw-r----- 1 root shadow   502 Nov 10 14:53 shadow-
+-rw-r--r-- 1 root root     118 Nov 20 15:57 shells
+drwxr-xr-x 2 root root    4096 Nov 10 14:47 skel
+-rw-r--r-- 1 root root      20 Nov 10 14:53 subgid
+-rw-r--r-- 1 root root       0 Nov 10 14:46 subgid-
+-rw-r--r-- 1 root root      20 Nov 10 14:53 subuid
+-rw-r--r-- 1 root root       0 Nov 10 14:46 subuid-
+-rw-r--r-- 1 root root    2209 Mar 24  2024 sysctl.conf
+drwxr-xr-x 1 root root    4096 Nov 20 15:57 sysctl.d
+drwxr-xr-x 1 root root    4096 Nov 20 15:57 systemd
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 terminfo
+drwxr-xr-x 2 root root    4096 Oct 15 15:58 tmpfiles.d
+drwxr-xr-x 4 root root    4096 Nov 20 15:57 udev
+drwxr-xr-x 2 root root    4096 Nov 10 14:53 update-motd.d
+lrwxrwxrwx 1 root root      16 Nov 20 15:57 vconsole.conf -> default/keyboard
+-rw-r--r-- 1 root root     681 Apr  8  2024 xattr.conf
+drwxr-xr-x 3 root root    4096 Nov 20 15:57 xdg

@@ -1,0 +1,8 @@
+COMMAND
+printf "Visible output: retained\n" > /dev/null
+printf "Visible output: retained\n"
+PURPOSE
+Run the identical printf command twice; only the first redirects standard output to /dev/null. The text appears once because only the second run retains it.
+OUTPUT
+Discarded command exit status: 0
+Visible output: retained

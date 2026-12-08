@@ -1,0 +1,55 @@
+COMMAND
+ls -1 /sys/block
+cat /sys/block/vda/size
+cat /sys/block/vda/queue/logical_block_size
+PURPOSE
+Inventory sysfs block devices independently of /dev availability, then read the selected block device capacity in 512-byte sectors and logical block size in bytes.
+OUTPUT
+BLOCK DEVICE INVENTORY
+loop0
+loop1
+loop2
+loop3
+loop4
+loop5
+loop6
+loop7
+nbd0
+nbd1
+nbd10
+nbd11
+nbd12
+nbd13
+nbd14
+nbd15
+nbd2
+nbd3
+nbd4
+nbd5
+nbd6
+nbd7
+nbd8
+nbd9
+ram0
+ram1
+ram10
+ram11
+ram12
+ram13
+ram14
+ram15
+ram2
+ram3
+ram4
+ram5
+ram6
+ram7
+ram8
+ram9
+vda
+vdb
+DEVICE ATTRIBUTES: vda
+SIZE (512-byte sectors)
+965595136
+LOGICAL BLOCK SIZE (bytes)
+512

@@ -1,0 +1,10 @@
+COMMAND
+# The output was recorded before relocation. For the current layout, omit tp2-evidence/ from the output path.
+docker run --rm --device=/dev/vda:/dev/vda:r linux-devices-tp2:local ls -l /dev/vda | tee -a tp2-evidence/analise_12_dev.txt
+PURPOSE
+Inspect the vda device node using a temporary container with read-only device access. This command runs on macOS because the existing container does not expose /dev/vda.
+OUTPUT
+brw-rw-rw- 1 root root 254, 0 Dec  8 01:14 /dev/vda
+EXIT STATUS: 0
+brw-rw-rw- 1 root root 254, 0 Dec  8 01:20 /dev/vda
+brw-rw-rw- 1 root root 254, 0 Dec  8 01:25 /dev/vda

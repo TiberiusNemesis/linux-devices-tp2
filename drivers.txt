@@ -1,0 +1,120 @@
+COMMAND
+cat /proc/devices
+PURPOSE
+List registered character and block drivers and identify one example of each; registration alone does not prove hardware is attached.
+OUTPUT
+PROC DEVICES
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 21 sg
+ 89 i2c
+108 ppp
+128 ptm
+136 pts
+166 ttyACM
+180 usb
+188 ttyUSB
+189 usb_device
+226 drm
+229 hvc
+246 rpmb
+247 usbmon
+248 uio
+249 macvtap
+250 virtio-portsdev
+251 bsg
+252 pps
+253 rtc
+254 gpiochip
+
+Block devices:
+  1 ramdisk
+  7 loop
+  8 sd
+ 43 nbd
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+253 device-mapper
+254 virtblk
+259 blkext
+CHARACTER DRIVER: 1 mem
+BLOCK DRIVER: 1 ramdisk
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 21 sg
+ 89 i2c
+108 ppp
+128 ptm
+136 pts
+166 ttyACM
+180 usb
+188 ttyUSB
+189 usb_device
+226 drm
+229 hvc
+246 rpmb
+247 usbmon
+248 uio
+249 macvtap
+250 virtio-portsdev
+251 bsg
+252 pps
+253 rtc
+254 gpiochip
+
+Block devices:
+  1 ramdisk
+  7 loop
+  8 sd
+ 43 nbd
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+253 device-mapper
+254 virtblk
+259 blkext

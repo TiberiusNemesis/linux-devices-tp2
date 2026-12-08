@@ -1,0 +1,27 @@
+COMMAND
+# The output was recorded before relocation. For the current layout, omit tp2-evidence/ from the output paths.
+ls -ld /sys/class/block/vda /sys/class/block/vda1 | tee -a tp2-evidence/analise_12_sysfs.txt
+lsblk --tree | rg '(^NAME|^vda|vda1)' | tee -a tp2-evidence/analise_12_sysfs.txt
+PURPOSE
+Inspect the sysfs links and the block-device hierarchy for vda.
+OUTPUT
+lrwxrwxrwx 1 root root 0 Dec  2 20:08 /sys/class/block/vda -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda
+lrwxrwxrwx 1 root root 0 Dec  2 20:08 /sys/class/block/vda1 -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda/vda1
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+vda    254:0    0 460.4G  0 disk 
+`-vda1 254:1    0 460.4G  0 part /etc/hosts
+lrwxrwxrwx 1 root root 0 Dec  8 01:21 /sys/class/block/vda -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda
+lrwxrwxrwx 1 root root 0 Dec  8 01:21 /sys/class/block/vda1 -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda/vda1
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+vda    254:0    0 460.4G  0 disk 
+`-vda1 254:1    0 460.4G  0 part /etc/hosts
+lrwxrwxrwx 1 root root 0 Dec  2 20:10 /sys/class/block/vda -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda
+lrwxrwxrwx 1 root root 0 Dec  8 01:23 /sys/class/block/vda1 -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda/vda1
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+vda    254:0    0 460.4G  0 disk 
+`-vda1 254:1    0 460.4G  0 part /etc/hosts
+lrwxrwxrwx 1 root root 0 Dec  2 20:10 /sys/class/block/vda -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda
+lrwxrwxrwx 1 root root 0 Dec  8 01:23 /sys/class/block/vda1 -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda/vda1
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+vda    254:0    0 460.4G  0 disk 
+`-vda1 254:1    0 460.4G  0 part /etc/hosts

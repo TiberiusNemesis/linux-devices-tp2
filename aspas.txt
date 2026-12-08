@@ -1,0 +1,9 @@
+COMMAND
+name=Linux
+echo 'Single quotes: $name'
+echo "Double quotes: $name"
+PURPOSE
+Use echo to compare literal single quotes with variable expansion inside double quotes.
+OUTPUT
+Single quotes: $name
+Double quotes: Linux

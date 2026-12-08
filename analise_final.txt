@@ -1,0 +1,57 @@
+ENVIRONMENT
+The existing Linux container exposes /proc and /sys but not /dev/vda. The /dev command is run on macOS using Docker to start a temporary container with read-only access to the Docker Linux VM's vda device. The remaining commands run inside the existing container. The disk belongs to the Docker Linux environment.
+The commands and output were recorded before relocation. For the current layout, omit tp2-evidence/ from the output paths.
+
+COMMAND: MACOS TERMINAL
+docker run --rm --device=/dev/vda:/dev/vda:r linux-devices-tp2:local ls -l /dev/vda | tee -a tp2-evidence/analise_12_dev.txt
+
+COMMANDS: EXISTING LINUX CONTAINER
+awk 'NR <= 2 || $4 == "vda" || $4 == "vda1"' /proc/partitions | tee -a tp2-evidence/analise_12_kernel.txt
+ls -ld /sys/class/block/vda /sys/class/block/vda1 | tee -a tp2-evidence/analise_12_sysfs.txt
+lsblk --tree | rg '(^NAME|^vda|vda1)' | tee -a tp2-evidence/analise_12_sysfs.txt
+lsblk --help | head -n 15 | tee -a tp2-evidence/analise_12_ajuda_lsblk.txt
+
+PURPOSE
+- ls -l: inspect the vda block-device node and its major and minor numbers.
+- awk: select the kernel partition entries for vda and vda1.
+- ls -ld: inspect their sysfs links.
+- lsblk and rg: display the selected disk and partition hierarchy.
+- lsblk --help: investigate available lsblk options.
+
+KEY FINDINGS
+The device node is a block device with major 254 and minor 0. The kernel identifies vda as a 460.4G disk and vda1 as its partition. The sysfs links show their relationship. The read-only mapping applies to the temporary container; the original container remains unchanged.
+
+OUTPUT: /dev
+brw-rw-rw- 1 root root 254, 0 Dec  8 01:25 /dev/vda
+
+OUTPUT: /proc/partitions
+major minor  #blocks  name
+
+ 254        0  482797568 vda
+ 254        1  482796544 vda1
+
+OUTPUT: sysfs links
+lrwxrwxrwx 1 root root 0 Dec  2 20:10 /sys/class/block/vda -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda
+lrwxrwxrwx 1 root root 0 Dec  8 01:23 /sys/class/block/vda1 -> ../../devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda/vda1
+
+OUTPUT: block hierarchy
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+vda    254:0    0 460.4G  0 disk 
+`-vda1 254:1    0 460.4G  0 part /etc/hosts
+
+OUTPUT: lsblk help (first 15 lines)
+
+Usage:
+ lsblk [options] [<device> ...]
+
+List information about block devices.
+
+Options:
+ -A, --noempty        don't print empty devices
+ -D, --discard        print discard capabilities
+ -E, --dedup <column> de-duplicate output by <column>
+ -I, --include <list> show only devices with specified major numbers
+ -J, --json           use JSON output format
+ -M, --merge          group parents of sub-trees (usable for RAIDs, Multi-path)
+ -O, --output-all     output all columns
+ -P, --pairs          use key="value" output format

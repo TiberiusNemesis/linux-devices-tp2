@@ -1,0 +1,19 @@
+COMMAND
+udevadm info --query=property --path=/sys/class/block/vda
+lsblk -d -o NAME,TYPE,SIZE,VENDOR,TRAN | rg '^(NAME|vda[[:space:]])'
+
+OUTPUT: UDEV
+DEVPATH=/devices/platform/40000000.pci/pci0000:00/0000:00:06.0/virtio2/block/vda
+DEVNAME=/dev/vda
+DEVTYPE=disk
+DISKSEQ=41
+MAJOR=254
+MINOR=0
+SUBSYSTEM=block
+
+OUTPUT: LSBLK
+NAME  TYPE   SIZE VENDOR TRAN
+vda   disk 460.4G 0x1af4 virtio
+
+NOTE
+Vendor 0x1af4 identifies the virtual VirtIO interface, not necessarily the physical disk manufacturer. The /dev/vda node is not exposed inside the container.

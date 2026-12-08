@@ -1,0 +1,36 @@
+Linux Devices TP2 preflight: 2026-11-20T15:58:51Z
+Hardware results describe the container or Linux VM, not macOS hardware.
+SUPPORTED: kernel identity
+Linux a067c5195129 6.10.14-linuxkit #1 SMP Sat May 17 08:28:57 UTC 2025 aarch64 aarch64 aarch64 GNU/Linux
+SUPPORTED: block device inventory
+NAME   TYPE   SIZE FSTYPE MOUNTPOINTS
+nbd0   disk     0B        
+nbd1   disk     0B        
+nbd2   disk     0B        
+nbd3   disk     0B        
+nbd4   disk     0B        
+nbd5   disk     0B        
+nbd6   disk     0B        
+nbd7   disk     0B        
+vda    disk 460.4G        
+`-vda1 part 460.4G        /etc/hosts
+                          /etc/hostname
+                          /etc/resolv.conf
+vdb    disk 557.1M        
+nbd8   disk     0B        
+nbd9   disk     0B        
+nbd10  disk     0B        
+nbd11  disk     0B        
+nbd12  disk     0B        
+nbd13  disk     0B        
+nbd14  disk     0B        
+nbd15  disk     0B        
+LIMITED: block device selection. LIMITED: no existing block device selected: /dev/nbd0
+LIMITED: udev metadata needs an existing block device.
+SUPPORTED: readable directory /proc
+SUPPORTED: readable directory /sys
+SUPPORTED: readable directory /sys/class/block
+LIMITED: directory unavailable or unreadable: /run/udev/data
+LIMITED: kernel journal returned no usable entries. No journal files were found.
+-- No entries --
+LIMITED: kernel ring buffer failed (exit 1). dmesg: read kernel buffer failed: Operation not permitted

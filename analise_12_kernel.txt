@@ -1,0 +1,22 @@
+COMMAND
+# The output was recorded before relocation. For the current layout, omit tp2-evidence/ from the output path.
+awk 'NR <= 2 || $4 == "vda" || $4 == "vda1"' /proc/partitions | tee -a tp2-evidence/analise_12_kernel.txt
+PURPOSE
+Show the kernel partition entries for vda and vda1.
+OUTPUT
+major minor  #blocks  name
+
+ 254        0  482797568 vda
+ 254        1  482796544 vda1
+major minor  #blocks  name
+
+ 254        0  482797568 vda
+ 254        1  482796544 vda1
+major minor  #blocks  name
+
+ 254        0  482797568 vda
+ 254        1  482796544 vda1
+major minor  #blocks  name
+
+ 254        0  482797568 vda
+ 254        1  482796544 vda1

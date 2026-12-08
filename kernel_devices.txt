@@ -1,0 +1,23 @@
+COMMAND
+docker run --rm linux-devices-tp2:local journalctl -k --no-pager
+docker run --rm --cap-add SYSLOG linux-devices-tp2:local bash -c 'dmesg | rg -i "virtio_blk|vda|vdb|scsi"'
+
+OUTPUT: JOURNALCTL
+No journal files were found.
+-- No entries --
+
+OUTPUT: DMESG
+[    0.000000] Kernel command line: init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1 console=hvc0   virtio_net.disable_csum=1 vpnkit.connect=connect://2/1999 com.docker.VMID=5b92da56-080f-4101-96b4-de1509f33a75
+[    0.016346] SCSI subsystem initialized
+[    0.041680] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.095518] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    0.095653] virtio_blk virtio2: [vda] 965595136 512-byte logical blocks (494 GB/460 GiB)
+[    0.095892]  vda: vda1
+[    0.096012] virtio_blk virtio3: 1/0/0 default/read/poll queues
+[    0.096145] virtio_blk virtio3: [vdb] 1140896 512-byte logical blocks (584 MB/557 MiB)
+[    0.161807] erofs: (device vdb): mounted with root inode @ nid 36.
+[    0.460167] EXT4-fs (vda1): mounted filesystem e0f36c05-9f5c-45db-bb19-570b1efffb00 r/w with ordered data mode. Quota mode: none.
+[ 5654.825702] block vda: the capability attribute has been deprecated.
+
+EXPLANATION
+The container has no accessible journal files, so journalctl -k cannot show kernel entries. The SYSLOG capability allows dmesg to read the Linux kernel ring buffer, and rg filters storage-related messages. Both commands can show kernel messages, but their output and retention are not necessarily identical. These results describe the Docker Desktop Linux environment, not the physical macOS kernel.

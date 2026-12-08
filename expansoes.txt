@@ -1,0 +1,13 @@
+COMMAND
+touch sample{1,2,3}.txt; printf "%s\n" sample*.txt
+touch sample{1,2,3}.log
+ls -1 sample*.log
+PURPOSE
+Demonstrate brace expansion and list files through pathname expansion.
+OUTPUT
+sample1.txt
+sample2.txt
+sample3.txt
+sample1.log
+sample2.log
+sample3.log

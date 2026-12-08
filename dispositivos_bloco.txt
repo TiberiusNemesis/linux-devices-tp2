@@ -1,0 +1,54 @@
+COMMAND
+# Historical work/ and evidence/ paths refer to the previous workspace layout.
+lsblk --tree -o NAME,TYPE,SIZE,MAJ:MIN
+ls -l /dev | tee work/dev-listing; awk '$1 ~ /^b/ { print }' work/dev-listing | tee evidence/dispositivos_bloco.txt; less evidence/dispositivos_bloco.txt
+PURPOSE
+List kernel-recognized block devices and filter block-device nodes in /dev.
+OUTPUT
+LSBLK (LATER CONTAINER SESSION)
+BLOCK DEVICES RECOGNIZED BY THE KERNEL:
+NAME   TYPE   SIZE MAJ:MIN
+nbd0   disk     0B  43:0  
+nbd1   disk     0B  43:32 
+nbd2   disk     0B  43:64 
+nbd3   disk     0B  43:96 
+nbd4   disk     0B  43:128
+nbd5   disk     0B  43:160
+nbd6   disk     0B  43:192
+nbd7   disk     0B  43:224
+vda    disk 460.4G 254:0  
+`-vda1 part 460.4G 254:1  
+vdb    disk 557.1M 254:16 
+nbd8   disk     0B  43:256
+nbd9   disk     0B  43:288
+nbd10  disk     0B  43:320
+nbd11  disk     0B  43:352
+nbd12  disk     0B  43:384
+nbd13  disk     0B  43:416
+nbd14  disk     0B  43:448
+nbd15  disk     0B  43:480
+
+NOTE
+The kernel-recognized devices above do not imply that their device nodes are available in /dev.
+
+/DEV INSPECTION (EARLIER CONTAINER SESSION)
+DEVICE DIRECTORY /dev
+total 0
+crw--w---- 1 root tty  136, 0 Nov 20 16:00 console
+lrwxrwxrwx 1 root root     11 Nov 20 16:00 core -> /proc/kcore
+lrwxrwxrwx 1 root root     13 Nov 20 16:00 fd -> /proc/self/fd
+crw-rw-rw- 1 root root   1, 7 Nov 20 16:00 full
+drwxrwxrwt 2 root root     40 Nov 20 16:00 mqueue
+crw-rw-rw- 1 root root   1, 3 Nov 20 16:00 null
+lrwxrwxrwx 1 root root      8 Nov 20 16:00 ptmx -> pts/ptmx
+drwxr-xr-x 2 root root      0 Nov 20 16:00 pts
+crw-rw-rw- 1 root root   1, 8 Nov 20 16:00 random
+drwxrwxrwt 2 root root     40 Nov 20 16:00 shm
+lrwxrwxrwx 1 root root     15 Nov 20 16:00 stderr -> /proc/self/fd/2
+lrwxrwxrwx 1 root root     15 Nov 20 16:00 stdin -> /proc/self/fd/0
+lrwxrwxrwx 1 root root     15 Nov 20 16:00 stdout -> /proc/self/fd/1
+crw-rw-rw- 1 root root   5, 0 Nov 20 16:00 tty
+crw-rw-rw- 1 root root   1, 9 Nov 20 16:00 urandom
+crw-rw-rw- 1 root root   1, 5 Nov 20 16:00 zero
+FILTERED BLOCK DEVICES
+LIMITED: No block device nodes are visible in /dev.
